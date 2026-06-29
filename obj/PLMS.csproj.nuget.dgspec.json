@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\fariy\\OneDrive\\Desktop\\.NET_Folder\\PLMS\\PLMS\\PLMS.csproj": {}
+    "C:\\Users\\Faria Shahid\\Parking-Management-System\\PLMS.csproj": {}
   },
   "projects": {
-    "C:\\Users\\fariy\\OneDrive\\Desktop\\.NET_Folder\\PLMS\\PLMS\\PLMS.csproj": {
+    "C:\\Users\\Faria Shahid\\Parking-Management-System\\PLMS.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\fariy\\OneDrive\\Desktop\\.NET_Folder\\PLMS\\PLMS\\PLMS.csproj",
+        "projectUniqueName": "C:\\Users\\Faria Shahid\\Parking-Management-System\\PLMS.csproj",
         "projectName": "PLMS",
-        "projectPath": "C:\\Users\\fariy\\OneDrive\\Desktop\\.NET_Folder\\PLMS\\PLMS\\PLMS.csproj",
-        "packagesPath": "C:\\Users\\fariy\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\fariy\\OneDrive\\Desktop\\.NET_Folder\\PLMS\\PLMS\\obj\\",
+        "projectPath": "C:\\Users\\Faria Shahid\\Parking-Management-System\\PLMS.csproj",
+        "packagesPath": "C:\\Users\\Faria Shahid\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Faria Shahid\\Parking-Management-System\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\fariy\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Faria Shahid\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

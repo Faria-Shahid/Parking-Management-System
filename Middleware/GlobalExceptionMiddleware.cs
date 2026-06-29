@@ -15,6 +15,10 @@ public class GlobalExceptionMiddleware
         {
             await _next(context);
         }
+        catch (UnauthorizedException ex)
+        {
+            await WriteProblem(context, 401, ex.Message);
+        }
         catch (TicketNotFoundException ex)
         {
             await WriteProblem(context, 404, ex.Message);

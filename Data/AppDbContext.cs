@@ -34,24 +34,24 @@ public class AppDbContext : DbContext
 
         var floor1 = new Floor { ParkingLotId = lot.Id };
         var floor2 = new Floor { ParkingLotId = lot.Id };
-        Floors.AddRange(floor1, floor2);
+
+        Floors.Add(floor1);
+        Floors.Add(floor2);
         await SaveChangesAsync();
 
-        var spots = new List<ParkingSpot>
-        {
-            new CompactParkingSpot { FloorId = floor1.Id },
-            new CompactParkingSpot { FloorId = floor1.Id },
-            new CompactParkingSpot { FloorId = floor1.Id },
-            new LargeParkingSpot { FloorId = floor1.Id },
-            new LargeParkingSpot { FloorId = floor1.Id },
-            new HandicappedParkingSpot { FloorId = floor1.Id },
-            new CompactParkingSpot { FloorId = floor2.Id },
-            new CompactParkingSpot { FloorId = floor2.Id },
-            new LargeParkingSpot { FloorId = floor2.Id },
-            new LargeParkingSpot { FloorId = floor2.Id },
-            new HandicappedParkingSpot { FloorId = floor2.Id },
-        };
-        ParkingSpots.AddRange(spots);
+        ParkingSpots.Add(new CompactParkingSpot { FloorId = floor1.Id });
+        ParkingSpots.Add(new CompactParkingSpot { FloorId = floor1.Id });
+        ParkingSpots.Add(new CompactParkingSpot { FloorId = floor1.Id });
+        ParkingSpots.Add(new LargeParkingSpot { FloorId = floor1.Id });
+        ParkingSpots.Add(new LargeParkingSpot { FloorId = floor1.Id });
+        ParkingSpots.Add(new HandicappedParkingSpot { FloorId = floor1.Id });
+
+        ParkingSpots.Add(new CompactParkingSpot { FloorId = floor2.Id });
+        ParkingSpots.Add(new CompactParkingSpot { FloorId = floor2.Id });
+        ParkingSpots.Add(new LargeParkingSpot { FloorId = floor2.Id });
+        ParkingSpots.Add(new LargeParkingSpot { FloorId = floor2.Id });
+        ParkingSpots.Add(new HandicappedParkingSpot { FloorId = floor2.Id });
+
         await SaveChangesAsync();
     }
 }
