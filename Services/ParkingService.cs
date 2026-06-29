@@ -42,29 +42,23 @@ public class ParkingService : IParkingService
 
         if (alreadyParked) throw new VehicleAlreadyParkedException(dto.PlateNumber);
 
-        await using var transaction = await _context.Database.BeginTransactionAsync();
-
         Vehicle? vehicle = await _context.Vehicles.FirstOrDefaultAsync(v => v.PlateNumber == dto.PlateNumber);
         if (vehicle == null)
         {
             vehicle = VehicleMapper.ToEntity(dto);
             _context.Vehicles.Add(vehicle);
-            await _context.SaveChangesAsync();
         }
 
         ParkingSpot spot = await FindAvailableSpotAsync(vehicle);
         spot.Occupy();
 
         ParkingTicket ticket = new ParkingTicket(spot.Id, vehicle.Id, DateTime.UtcNow, dto.FeeType);
+        ticket.Vehicle = vehicle;
+        ticket.ParkingSpot = spot;
 
         _context.ParkingTickets.Add(ticket);
         _context.ParkingSpots.Update(spot);
         await _context.SaveChangesAsync();
-
-        await transaction.CommitAsync();
-
-        ticket.Vehicle = vehicle;
-        ticket.ParkingSpot = spot;
 
         return ParkingTicketMapper.ToParkResponse(ticket);
     }
